@@ -12,6 +12,7 @@ import '../widgets/customer_bottom_navigation.dart';
 import '../widgets/home_header.dart';
 import '../widgets/home_search_bar.dart';
 import '../widgets/home_sections.dart';
+import '../features/yakout/yakout_assistant_button.dart';
 import 'category_listing_screen.dart';
 import 'account_settings_screen.dart';
 import 'favorites_screen.dart';
@@ -114,6 +115,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           },
         ),
       ),
+      floatingActionButton: const YakoutAssistantButton(),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: CustomerBottomNavigation(
         selectedIndex: _selectedTab,
         onDestinationSelected: (index) {

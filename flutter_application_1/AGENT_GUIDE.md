@@ -792,6 +792,14 @@ Reservation checkout is a Flutter-only prototype and does not depend on Firebase
 
 The Paymob API key shipped in Flutter `.env` and direct client-side Firestore payment status are known demonstration-only security limitations accepted by the user. Use test credentials exclusively and never commit live secret values.
 
+## 20. Yakout AI assistant
+
+- The customer app mounts one Yakout launcher on `CustomerHomeScreen`, above the persistent bottom navigation, so it is available across Home, Investment Center, Favorites, and Profile without changing the selected tab.
+- `lib/features/yakout/yakout_assistant_button.dart` opens `YakoutChatPage`; `yakout_webview.dart` loads the supplied Botpress Webchat endpoints and bot ID with JavaScript enabled and `mode: bubble`. Its supported mount callback opens the bubble on entry.
+- The WebView uses `webview_flutter` on Android and iOS, with loading, initialization/network error, and retry UI. Web and desktop targets display an unsupported-platform message.
+- Android already has the INTERNET permission; iOS uses HTTPS under its default transport security settings. No additional platform permission configuration is required.
+- `test/yakout_assistant_test.dart` covers the launcher route and return-state behavior. Actual Botpress conversations have not been manually tested on an Android or iOS device.
+
 # FUTURE AI AGENT INSTRUCTIONS
 
 - Always read `AGENT_GUIDE.md` before working on this project.
